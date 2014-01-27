@@ -1,6 +1,6 @@
 Name:           shotwell
 Version:        0.14.1
-Release:        2%{?dist}
+Release:        5%{?dist}
 Summary:        A photo organizer for the GNOME desktop
 
 Group:          Applications/Multimedia
@@ -18,6 +18,8 @@ Source2:        shotwell.1
 # https://bugzilla.redhat.com/show_bug.cgi?id=812652 and
 # http://redmine.yorba.org/issues/5181
 Patch0:         shotwell-usrmove.patch
+
+Patch1:		translations.patch
 
 BuildRequires:  vala-devel >= 0.18.0
 BuildRequires:  desktop-file-utils
@@ -60,6 +62,7 @@ them, and share them with others.
 %prep
 %setup -q
 %patch0 -p1 -b .usrmove
+%patch1 -p1 -b .translations
 
 
 %build
@@ -132,6 +135,16 @@ gtk-update-icon-cache --quiet %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.14.1-5
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.14.1-4
+- Mass rebuild 2013-12-27
+
+* Thu Dec 12 2013 Matthias Clasen <mclasen@redhat.com> - 0.14.1-3
+- Update translations
+- Resolves: #1030377
+
 * Mon Sep 30 2013 Debarshi Ray <rishi@fedoraproject.org> - 0.14.1-2
 - Add a man page
 
